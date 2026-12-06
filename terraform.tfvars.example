@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars and fill in your own values.
+# Never commit terraform.tfvars — it can hold your IP and keys.
+aws_region   = "us-east-1"
+project_name = "devops-portfolio"
+instance_type = "t2.micro"
+
+# Your own IP only, e.g. "203.0.113.10/32" — find it at ifconfig.me
+my_ip = "0.0.0.0/0"
+
+# Name of an EC2 key pair you already created in AWS, or "" for none
+key_name = ""

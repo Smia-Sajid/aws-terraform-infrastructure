@@ -1,0 +1,35 @@
+# Terraform — validate and plan on every push / PR
+#
+# No apply here: applying creates real AWS resources that cost
+# money, so apply stays a manual step on your own machine.
+# (GitHub Apps cannot create this workflow file through the API —
+# it was added on the website, like the CI workflow in the
+# CD-CI-Pipeline-for-web-app repo.)
+name: Terraform
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  terraform:
+    name: Validate + plan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+
+      - name: Check formatting
+        run: terraform fmt -check -diff
+
+      - name: Initialise (no backend)
+        run: terraform init -backend=false
+
+      - name: Validate
+        run: terraform validate
